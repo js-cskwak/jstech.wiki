@@ -1,0 +1,1 @@
+Copyright JS Technology. All rights reserved.
