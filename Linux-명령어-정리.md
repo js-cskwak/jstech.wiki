@@ -47,6 +47,7 @@ cskwak@cskwak_ubuntu:~$
 
 ## Bonding 설정 방법
 * CentOS 7 계열 
+
 ens224, ens256 두개의 NIC를 bond0로 묶는 설정이다.
 <pre>
 [root@cskwak_centos7 network-scripts]# cat ifcfg-bond0
@@ -108,7 +109,9 @@ Slave queue ID: 0
 </pre>
 
 * Ubunt 18.04 계열 
+
 eno3, eno4 두개의 NIC를 bond0로 묶는 설정이다.
+
 ifenslave package 설치
 `user@ubuntu:~$ sudo apt install ifenslave`
 01-netcfg.yaml 파일을 아래와 같이 수정한다.
@@ -151,6 +154,7 @@ network:
 root@PXE-server:/etc/netplan#
 </pre>
 설정된 내용을 적용한다.
+
 `sudo netplan apply`
 
 <pre>
