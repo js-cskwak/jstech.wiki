@@ -46,7 +46,7 @@ cskwak@cskwak_ubuntu:~$
 </pre>
 
 ## Bonding 설정 방법
-* CentOS 7 버전 
+* CentOS 7 계열 
 ens224, ens256 두개의 NIC를 bond0로 묶는 설정이다.
 <pre>
 [root@cskwak_centos7 network-scripts]# cat ifcfg-bond0
@@ -106,8 +106,79 @@ Permanent HW addr: 00:50:56:a9:c6:a8
 Slave queue ID: 0
 [root@cskwak_centos7 network-scripts]# 
 </pre>
-* Ubunt 18.04 버전 
-ens224, ens256 두개의 NIC를 bond0로 묶는 설정이다.
+
+* Ubunt 18.04 계열 
+eno3, eno4 두개의 NIC를 bond0로 묶는 설정이다.
+ifenslave package 설치
+`user@ubuntu:~$ sudo apt install ifenslave`
+01-netcfg.yaml 파일을 아래와 같이 수정한다.
+<pre>
+root@PXE-server:/etc/netplan# cat 01-netcfg.yaml
+# This file describes the network interfaces available on your system
+# For more information, see netplan(5).
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    eno1:
+      dhcp4: false
+      addresses: [172.16.105.100/16]
+      gateway4: 172.16.200.1
+    eno3:
+dhcp4: false
+eno4:
+dhcp4: false
+root@PXE-server:/etc/netplan#
+</pre>
+
+02-bonding.yaml 파일을 아래와 같이 생성한다.
+<pre>
+root@PXE-server:/etc/netplan# cat 02-bonding.yaml
+# This file describes the network interfaces available on your system
+# For more information, see netplan(5).
+network:
+  version: 2
+  renderer: networkd
+  bonds:
+      bond0:
+         dhcp4: false
+         addresses: [192.168.100.1/24]
+         interfaces: [eno3, eno4] 
+         parameters:
+	    mode: active-backup
+	    mii-monitor-interval: 100
+         optional: true
+root@PXE-server:/etc/netplan#
+</pre>
+설정된 내용을 적용한다.
+`sudo netplan apply`
 
 <pre>
+root@PXE-server:/etc/netplan# cat /proc/net/bonding/bond0 
+Ethernet Channel Bonding Driver: v3.7.1 (April 27, 2011)
+
+Bonding Mode: fault-tolerance (active-backup)
+Primary Slave: None
+Currently Active Slave: eno3
+MII Status: up
+MII Polling Interval (ms): 100
+Up Delay (ms): 0
+Down Delay (ms): 0
+
+Slave Interface: eno4
+MII Status: up
+Speed: 1000 Mbps
+Duplex: full
+Link Failure Count: 0
+Permanent HW addr: fc:15:b4:0f:af:4f
+Slave queue ID: 0
+
+Slave Interface: eno3
+MII Status: up
+Speed: 1000 Mbps
+Duplex: full
+Link Failure Count: 0
+Permanent HW addr: fc:15:b4:0f:af:4e
+Slave queue ID: 0
+root@PXE-server:/etc/netplan#
 </pre>
