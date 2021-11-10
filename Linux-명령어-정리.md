@@ -113,7 +113,9 @@ Slave queue ID: 0
 eno3, eno4 두개의 NIC를 bond0로 묶는 설정이다.
 
 ifenslave package 설치
+
 `user@ubuntu:~$ sudo apt install ifenslave`
+
 01-netcfg.yaml 파일을 아래와 같이 수정한다.
 <pre>
 root@PXE-server:/etc/netplan# cat 01-netcfg.yaml
