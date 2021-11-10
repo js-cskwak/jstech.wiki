@@ -45,8 +45,8 @@ TCP window size: 0.00 GByte (default)
 cskwak@cskwak_ubuntu:~$
 </pre>
 
-## Bonding 설정 방법
-* CentOS 7 계열 
+## Bonding configuration
+### CentOS 7 계열 
 
 ens224, ens256 두개의 NIC를 bond0로 묶는 설정이다.
 <pre>
@@ -108,7 +108,7 @@ Slave queue ID: 0
 [root@cskwak_centos7 network-scripts]# 
 </pre>
 
-* Ubunt 18.04 계열 
+### Ubunt 18.04 계열 
 
 eno3, eno4 두개의 NIC를 bond0로 묶는 설정이다.
 
