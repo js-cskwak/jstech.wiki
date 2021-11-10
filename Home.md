@@ -1,1 +1,1 @@
-Welcome to the jstech wiki!
+Welcome to the JS Technology.
